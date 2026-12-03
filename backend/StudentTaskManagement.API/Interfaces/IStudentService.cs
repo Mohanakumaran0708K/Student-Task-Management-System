@@ -1,0 +1,16 @@
+using StudentTaskManagement.API.DTOs;
+
+namespace StudentTaskManagement.API.Interfaces;
+
+public interface IStudentService
+{
+    Task<IReadOnlyList<StudentResponse>> GetAllAsync(CancellationToken cancellationToken);
+
+    Task<StudentResponse?> GetByIdAsync(int id, CancellationToken cancellationToken);
+
+    Task<StudentResponse> CreateAsync(CreateStudentRequest request, CancellationToken cancellationToken);
+
+    Task<StudentResponse?> UpdateAsync(int id, UpdateStudentRequest request, CancellationToken cancellationToken);
+
+    Task<bool> DeleteAsync(int id, CancellationToken cancellationToken);
+}
